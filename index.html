@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171923">
+  <meta name="description" content="Track D&D concentration spell durations across combat rounds.">
+  <title>D&D Concentration Manager</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <p class="eyebrow">A TABLETOP COMPANION</p>
+        <h1>Concentration <span>Manager</span></h1>
+      </div>
+      <button id="installBtn" class="icon-button install-button" hidden aria-label="Install app" title="Install app">＋</button>
+    </header>
+
+    <section class="summary-grid" aria-label="Combat summary">
+      <article class="summary-card"><span class="summary-label">COMBAT ROUND</span><strong id="roundNumber">0</strong></article>
+      <article class="summary-card"><span class="summary-label">ACTIVE SPELLS</span><strong id="activeCount">0</strong></article>
+      <article class="summary-card"><span class="summary-label">ENDED</span><strong id="endedCount">0</strong></article>
+    </section>
+
+    <section class="panel add-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">NEW TRACKER</p><h2>Add a spell</h2></div>
+        <span class="sparkle">✧</span>
+      </div>
+      <form id="spellForm">
+        <label for="spellName">Spell name</label>
+        <input id="spellName" name="spellName" maxlength="60" placeholder="e.g. Bless" autocomplete="off" required>
+        <div class="duration-row">
+          <div class="duration-input">
+            <label for="duration">Duration</label>
+            <input id="duration" name="duration" type="number" min="0.1" step="any" value="1" required>
+          </div>
+          <div class="unit-input">
+            <label for="unit">Unit</label>
+            <select id="unit" name="unit">
+              <option value="rounds">Rounds</option>
+              <option value="minutes" selected>Minutes</option>
+              <option value="hours">Hours</option>
+              <option value="days">Days</option>
+            </select>
+          </div>
+        </div>
+        <p class="duration-hint" id="durationHint">1 minute = 10 combat rounds</p>
+        <button class="primary-button" type="submit"><span>＋</span> Add spell</button>
+      </form>
+    </section>
+
+    <section class="spell-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR CURRENT ENCOUNTER</p><h2>Active concentration</h2></div>
+        <span id="activePill" class="pill">0 ACTIVE</span>
+      </div>
+      <div id="activeSpells" class="spell-list">
+        <div class="empty-state"><div class="empty-icon">⌛</div><h3>No active spells yet</h3><p>Add a spell above to start tracking its duration.</p></div>
+      </div>
+      <button id="nextRoundBtn" class="next-round-button" disabled>Next round <span>→</span></button>
+      <p class="round-note">Advance once when the combat round finishes and your turn comes around again.</p>
+    </section>
+
+    <section class="panel ended-panel" id="endedPanel" hidden>
+      <button class="ended-toggle" id="endedToggle" aria-expanded="true">
+        <span><span class="eyebrow">TRACKING HISTORY</span><strong>Ended spells <span id="endedHeadingCount">(0)</span></strong></span>
+        <span id="endedChevron">⌃</span>
+      </button>
+      <div id="endedSpells" class="spell-list"></div>
+    </section>
+
+    <footer class="footer-actions">
+      <button id="resetBtn" class="text-button danger" disabled>Reset encounter</button>
+      <span class="saved-indicator"><i></i> Saved on this device</span>
+    </footer>
+    <p class="fine-print">One D&amp;D combat round = 6 seconds. This tracker counts duration only; it cannot detect lost concentration.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
